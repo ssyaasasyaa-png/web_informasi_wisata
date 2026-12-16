@@ -37,7 +37,7 @@ function renderDestinations() {
     });
     $image.on("error", function () {
       // Fallback lokal jika sebuah file gambar tidak ditemukan.
-      $(this).off("error").attr("src", "assets/bali.jpg");
+      $(this).off("error").attr("src", "bali.jpg");
     });
 
     $imageWrap.append($image);
