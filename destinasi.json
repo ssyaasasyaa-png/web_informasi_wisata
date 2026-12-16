@@ -1,0 +1,52 @@
+[
+  {
+    "id": 1,
+    "name": "Pura Tanah Lot",
+    "location": "Tabanan, Bali",
+    "category": "Budaya",
+    "price": 30000,
+    "image": "assets/bali.jpg",
+    "description": "Pura ikonik di tepi laut dengan panorama matahari terbenam yang memukau.",
+    "facilities": "Area parkir, toilet, toko suvenir, area kuliner."
+  },
+  {
+    "id": 2,
+    "name": "Gunung Bromo",
+    "location": "Probolinggo, Jawa Timur",
+    "category": "Alam",
+    "price": 29000,
+    "image": "assets/bromo.jpg",
+    "description": "Lanskap pegunungan dan lautan pasir dengan pemandangan matahari terbit.",
+    "facilities": "Area parkir, jeep wisata, toilet, warung, pos pengamatan."
+  },
+  {
+    "id": 3,
+    "name": "Pulau Padar",
+    "location": "Labuan Bajo, Nusa Tenggara Timur",
+    "category": "Pantai",
+    "price": 5000,
+    "image": "assets/labuan-bajo.jpg",
+    "description": "Bukit ikonik dengan panorama teluk dan gradasi laut biru kehijauan.",
+    "facilities": "Dermaga, jalur trekking, pemandu lokal, area istirahat."
+  },
+  {
+    "id": 4,
+    "name": "Raja Ampat",
+    "location": "Papua Barat Daya",
+    "category": "Pantai",
+    "price": 500000,
+    "image": "assets/raja-ampat.jpg",
+    "description": "Kepulauan tropis dengan air jernih, pulau karst, dan keindahan bawah laut.",
+    "facilities": "Homestay, perahu wisata, pemandu, titik snorkeling."
+  },
+  {
+    "id": 5,
+    "name": "Kawasan Malioboro",
+    "location": "Yogyakarta, DI Yogyakarta",
+    "category": "Budaya",
+    "price": 0,
+    "image": "assets/yogyakarta.jpg",
+    "description": "Kawasan ikonik untuk menikmati suasana kota, kuliner, dan wisata budaya.",
+    "facilities": "Area pejalan kaki, transportasi umum, pusat kuliner, toko oleh-oleh."
+  }
+]

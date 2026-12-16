@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Jelajahi destinasi wisata Indonesia bersama Jelajah Nusantara.">
+  <title>Jelajah Nusantara | Wisata Indonesia</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav container" aria-label="Navigasi utama">
+      <a class="brand" href="#beranda"><span class="brand-mark">J</span><span>Jelajah<span class="brand-accent">Nusantara</span></span></a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Buka navigasi">☰</button>
+      <div class="nav-links" id="navLinks">
+        <a href="#beranda">Beranda</a><a href="#destinasi">Destinasi</a><a href="#info">Info Wisata</a><a href="#daftar">Rencana Kunjungan</a>
+      </div>
+      <a class="nav-cta" href="#destinasi">Jelajahi Sekarang <span>↗</span></a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="beranda">
+      <div class="hero-overlay"></div>
+      <div class="container hero-content">
+        <p class="eyebrow light">PESONA INDONESIA MENANTI</p>
+        <h1>Temukan cerita<br><em>di setiap perjalanan.</em></h1>
+        <p class="hero-copy">Dari pegunungan yang megah hingga laut sebening kristal, temukan inspirasi liburan terbaik di seluruh Nusantara.</p>
+        <div class="hero-actions"><a class="button button-primary" href="#destinasi">Temukan Destinasi <span>↗</span></a><a class="text-link" href="#info">Kenali Jelajah Nusantara ↓</a></div>
+        <div class="hero-note"><span class="note-line"></span><span>5 destinasi pilihan untuk memulai petualanganmu</span></div>
+      </div>
+      <div class="hero-bottom container"><span>INDONESIA · 17.000+ PULAU</span><span>JELAJAHI DENGAN CARA YANG BERKESAN</span></div>
+    </section>
+
+    <section class="intro section container" id="info">
+      <div><p class="eyebrow">TENTANG KAMI</p><h2>Indonesia selalu punya<br><em>tempat untuk dikagumi.</em></h2></div>
+      <div class="intro-copy"><p>Jelajah Nusantara adalah website informasi wisata daerah yang membantu pengunjung menemukan destinasi, melihat gambaran lokasi, mengetahui perkiraan tiket, dan mengenali fasilitas sebelum bepergian.</p><p class="muted">Rencanakan perjalanan dengan lebih mudah. Pilih tempat yang kamu suka, catat rencana kunjungan, lalu siapkan petualanganmu.</p></div>
+    </section>
+
+    <section class="destinations section" id="destinasi">
+      <div class="container">
+        <div class="section-heading"><div><p class="eyebrow">PILIHAN EDITOR</p><h2>Destinasi <em>unggulan</em></h2></div><p>Tempat-tempat istimewa dari berbagai penjuru Indonesia untuk mengisi daftar perjalananmu berikutnya.</p></div>
+        <div class="filters">
+          <label class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="Cari destinasi..." aria-label="Cari destinasi"></label>
+          <select id="categoryFilter" aria-label="Filter kategori"><option value="semua">Semua kategori</option><option value="Pantai">Pantai & Laut</option><option value="Alam">Pegunungan & Alam</option><option value="Budaya">Budaya & Kota</option></select>
+        </div>
+        <div class="destination-grid" id="destinationGrid" aria-live="polite"></div>
+        <p class="empty-state" id="emptyState" hidden>Destinasi tidak ditemukan. Coba kata kunci lain.</p>
+        <div class="load-row"><button class="button button-outline" id="loadJsonBtn">Muat info wisata dari JSON <span>↓</span></button><span id="ajaxStatus" class="status-text" role="status">Data awal tersedia di halaman.</span></div>
+      </div>
+    </section>
+
+    <section class="highlight section">
+      <div class="container highlight-inner">
+        <div><p class="eyebrow light">PENGALAMAN TAK TERLUPAKAN</p><h2>Perjalanan terbaik<br>dimulai dari <em>rasa ingin tahu.</em></h2><p>Kenali lokasi, fasilitas, dan kisaran tiket sebelum menentukan tujuan wisata.</p><a href="#daftar" class="button button-light">Buat Rencana Kunjungan ↗</a></div>
+        <div class="highlight-stats"><div><strong>17K+</strong><span>Pulau di Indonesia</span></div><div><strong>5</strong><span>Destinasi pilihan</span></div><div><strong>1</strong><span>Langkah awal petualangan</span></div></div>
+      </div>
+    </section>
+
+    <section class="section visitor-section container" id="daftar">
+      <div class="section-heading"><div><p class="eyebrow">MULAI RENCANAKAN</p><h2>Catat rencana <em>kunjunganmu.</em></h2></div><p>Isi formulir berikut untuk menyimpan rencana wisata. Data tersimpan pada browser yang kamu gunakan.</p></div>
+      <div class="form-layout">
+        <form id="visitForm" class="visit-form" novalidate>
+          <div class="form-title"><span class="form-number">01</span><div><h3>Formulir rencana wisata</h3><p>Kolom bertanda * wajib diisi.</p></div></div>
+          <div class="field-row"><label>Nama lengkap *<input type="text" id="visitorName" placeholder="Masukkan nama kamu" required></label><label>Email *<input type="email" id="visitorEmail" placeholder="nama@email.com" required></label></div>
+          <div class="field-row"><label>Nomor telepon *<input type="tel" id="visitorPhone" placeholder="08xxxxxxxxxx" required></label><label>Destinasi *<select id="visitDestination" required><option value="">Pilih destinasi</option></select></label></div>
+          <div class="field-row"><label>Rencana tanggal *<input type="date" id="visitDate" required></label><label>Jumlah pengunjung<input type="number" id="visitorCount" min="1" max="50" value="1"></label></div>
+          <label>Catatan tambahan<textarea id="visitorNote" rows="3" placeholder="Ceritakan rencana atau kebutuhanmu (opsional)"></textarea></label>
+          <p class="form-message" id="formMessage" role="alert"></p>
+          <button class="button button-primary submit-button" type="submit">Simpan Rencana <span>↗</span></button>
+        </form>
+        <aside class="visit-aside"><p class="eyebrow light">DAFTAR RENCANA</p><h3>Perjalanan yang<br><em>kamu impikan.</em></h3><p>Rencana yang disimpan akan muncul di sini. Kamu bisa menghapusnya kapan saja.</p><div class="plan-count"><strong id="planCount">0</strong><span>rencana tersimpan</span></div></aside>
+      </div>
+      <div class="plans-wrap"><div class="plans-heading"><h3>Rencana kunjungan tersimpan</h3><span id="planHint">Belum ada data</span></div><div id="plansList" class="plans-list"></div></div>
+    </section>
+
+    <section class="section add-section">
+      <div class="container add-layout">
+        <div><p class="eyebrow">KONTRIBUSI INFORMASI</p><h2>Tambahkan destinasi<br><em>versi kamu.</em></h2><p class="muted">Fitur ini merupakan contoh pengelolaan data menggunakan JavaScript dan localStorage. Destinasi yang ditambahkan akan muncul di daftar selama tersimpan di browser ini.</p></div>
+        <form id="addDestinationForm" class="add-form">
+          <label>Nama destinasi<input id="newPlaceName" type="text" placeholder="Contoh: Danau Toba" required></label>
+          <label>Lokasi<input id="newPlaceLocation" type="text" placeholder="Kabupaten / Provinsi" required></label>
+          <label>Kategori<select id="newPlaceCategory"><option>Alam</option><option>Pantai</option><option>Budaya</option></select></label>
+          <label>Harga tiket (Rp)<input id="newPlacePrice" type="number" min="0" placeholder="Contoh: 25000" required></label>
+          <button class="button button-dark" type="submit">Tambah Destinasi +</button>
+          <p class="form-message" id="addMessage" role="status"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer"><div class="container footer-main"><a class="brand brand-footer" href="#beranda"><span class="brand-mark">J</span><span>Jelajah<span class="brand-accent">Nusantara</span></span></a><p>Merayakan keindahan Indonesia,<br>satu perjalanan dalam satu waktu.</p><a href="#beranda" class="back-top">Kembali ke atas ↑</a></div><div class="container footer-bottom"><span>© 2026 Jelajah Nusantara · Project UAS Pemrograman Web 1</span><span>Syasya Nadia Herliani · Absen 25</span></div></footer>
+
+  <script src="script.js"></script>
+</html>
